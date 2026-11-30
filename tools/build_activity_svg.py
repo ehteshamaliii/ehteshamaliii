@@ -74,6 +74,17 @@ def languages() -> list[tuple[str, str, int]]:
     return sorted(((n, c, s) for n, (c, s) in sizes.items()), key=lambda x: -x[2])
 
 
+def profile_views() -> int | None:
+    """The profile view count. Visits are counted by a 1-pixel hits.sh image at the end of the README;
+    hits.sh has no read-only API, so reading the count here adds one view a day."""
+    try:
+        svg = get(f"https://hits.sh/github.com/{USER}.svg?extraCount=38").decode()
+        nums = re.findall(r">\s*([\d,]+)\s*</text>", svg)
+        return int(nums[-1].replace(",", "")) if nums else None
+    except Exception:
+        return None
+
+
 def streaks(days: dict[dt.date, int], today: dt.date):
     """Weekends without contributions do not break a streak (same as the old exclude_days=Sat,Sun)."""
     best, best_span, start, cur = 0, None, None, None
@@ -132,23 +143,26 @@ def build():
     s.add(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="{BG}" stroke="{STROKE}"/>')
     # one row of figures, divided by hairlines (no tiles)
     figures = [
-        (f"{total_year:,}", "contributions in the last year", f"{total_all:,} since {since:%b %Y}"),
-        (f"{cur[0] if cur else 0} days", "current streak", f"since {day(cur[1])}, weekends skipped" if cur else "weekends skipped"),
+        (f"{total_year:,}", "contributions this year", f"{total_all:,} since {since:%b %Y}"),
+        (f"{cur[0] if cur else 0} days", "current streak", f"since {day(cur[1])}" if cur else ""),
         (f"{best} days", "longest streak", fmt_span(*best_span) if best_span else ""),
         (f"{last_year[top_day]}", "on the busiest day", f"{day(top_day)}, {top_day.year}"),
     ]
-    fw = (W - 88) / 4
+    views = profile_views()
+    if views is not None:
+        figures.append((f"{views:,}", "profile views", "updated daily"))
+    fw = (W - 88) / len(figures)
     for i, (big, label, sub) in enumerate(figures):
-        x = 44 + i * fw + (28 if i else 0)
+        x = 44 + i * fw + (26 if i else 0)
         if i:
             s.add(f'<rect x="{44 + i * fw:.1f}" y="44" width="1" height="128" fill="{STROKE}"/>')
-        s.text("SG7", x, 98, 48, big, TXT, ls=-1.5)
-        s.text("OF4", x, 134, 19, label, TXT2)
-        s.text("GM", x, 162, 14, sub, MUTED)
+        s.text("SG7", x, 98, 44, big, TXT, ls=-1.5)
+        s.text("OF4", x, 134, 18, label, TXT2)
+        s.text("GM", x, 162, 13, sub, MUTED)
     s.add(f'<rect x="44" y="208" width="{W - 88}" height="1" fill="{STROKE}"/>')
     # 3D calendar (oblique): weeks run left to right, weekdays step back and up
     s.text("SG7", 44, 258, 24, "Contribution calendar", TXT, ls=-0.4)
-    s.text("OF4", 44, 284, 17, "Private work is counted, without naming the repositories", MUTED)
+    s.text("OF4", 44, 284, 17, "Private work is counted, without naming the repositories. Weekends don’t break a streak.", MUTED)
     start = year_ago - dt.timedelta(days=(year_ago.weekday() + 1) % 7)  # back to Sunday
     weeks = ((today - start).days // 7) + 1
     dx, dy, maxh = 7.0, -10.0, 112

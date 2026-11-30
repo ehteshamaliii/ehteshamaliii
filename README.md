@@ -285,8 +285,6 @@
 
 <img src="assets/ui/activity.svg" alt="GitHub activity: contributions in the last year, current and longest streak, busiest day, a 3D contribution calendar and top languages. Private work is counted." width="100%">
 
-<p align="center"><img src="https://hits.sh/github.com/ehteshamaliii.svg?style=flat-square&label=Profile%20views&labelColor=0f1a30&color=30a14e&extraCount=38" alt="Profile views" height="30"></p>
-
 <br>
 
 <img src="assets/ui/cta.svg" alt="Let's build something. Open to product engineering, technical leadership and freelance work." width="100%">
@@ -296,3 +294,6 @@
   <a href="tel:+923054785597"><img src="assets/ui/btn-phone.svg" alt="Call +92 305 4785597" height="46"></a>
   <a href="https://wa.me/923054785597"><img src="assets/ui/btn-whatsapp.svg" alt="WhatsApp +92 305 4785597" height="46"></a>
 </p>
+
+<!-- profile view counter (1 px); the count is shown in the GitHub activity card -->
+<img src="https://hits.sh/github.com/ehteshamaliii.svg?extraCount=38" width="1" height="1" alt="">
