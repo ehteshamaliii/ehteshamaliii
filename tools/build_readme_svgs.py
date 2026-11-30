@@ -26,7 +26,8 @@ PHONE = "+92 305 4785597"  # phone and WhatsApp
 # colours (same as the banner)
 BG, CARD, STROKE = "#0a1222", "#0f1a30", "#24324d"
 TXT, TXT2, MUTED = "#f4f7ff", "#c7d0e2", "#8b93a7"
-EMBER, EMBER2, INDIGO = "#e15000", "#ff8a4c", "#a5b4fc"
+# blues from the banner ribbon (assets/banner.svg), no gradients
+BLUE, BLUE_LIGHT, BLUE_DEEP, INDIGO = "#7891b4", "#98adc7", "#425b87", "#a5b4fc"
 
 # font faces: name -> (file, weight)
 FACES = {
@@ -116,7 +117,7 @@ class Svg:
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{t}">\n'
             f"<title>{t}</title>\n<defs>\n<style>\n{self.font_css()}\n"
-            "@keyframes pu{0%,100%{opacity:.45}50%{opacity:1}}.pulse{animation:pu 2.4s ease-in-out infinite}\n"
+            ""
             + "\n".join(self.css)
             + "\n</style>\n"
             + "\n".join(self.defs)
@@ -131,38 +132,14 @@ class Svg:
         print(f"{file:28} {len(self.render()) / 1024:7.1f} KB")
 
 
-def ember_gradient(svg: Svg, gid="eg", x2="100%"):
-    svg.defs.append(
-        f'<linearGradient id="{gid}" x1="0" y1="0" x2="{x2}" y2="0">'
-        f'<stop offset="0" stop-color="{EMBER}"/><stop offset=".55" stop-color="{EMBER2}"/><stop offset="1" stop-color="{INDIGO}"/></linearGradient>'
-    )
-
-
-def dot_grid(svg: Svg, x, y, w, h, pid="dots"):
-    svg.defs.append(
-        f'<pattern id="{pid}" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="{STROKE}"/></pattern>'
-        f'<linearGradient id="{pid}f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>'
-        f'<mask id="{pid}m"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{pid}f)"/></mask>'
-    )
-    svg.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{pid})" mask="url(#{pid}m)"/>')
-
-
 # ---------------------------------------------------------------- section headings
-def heading(num: str, title: str, tag: str):
-    s = Svg(1280, 116, f"{num}. {title}")
-    ember_gradient(s)
-    s.add(f'<rect x="1" y="1" width="1278" height="114" rx="18" fill="{BG}" stroke="{STROKE}"/>')
-    dot_grid(s, 640, 14, 620, 88)
-    s.text("SG7", 44, 76, 50, num, "url(#eg)", ls=-1)
-    nx = 44 + text_width("SG7", num, 50, -1) + 26
-    s.add(f'<rect x="{nx:.1f}" y="34" width="2" height="48" rx="1" fill="{STROKE}"/>')
-    tx = nx + 28
-    s.text("SG7", tx, 74, 42, title, TXT, ls=-1)
-    tw = text_width("SG7", title, 42, -1)
-    s.add(f'<rect x="{tx:.1f}" y="90" width="{tw:.1f}" height="3" rx="1.5" fill="url(#eg)"/>')
-    s.add(f'<circle class="pulse" cx="{1236 - text_width("GM", tag, 18) - 18:.1f}" cy="62" r="5" fill="{EMBER}"/>')
-    s.text("GM", 1236, 68, 18, tag, MUTED, anchor="end")
-    s.save(f"h-{num}.svg")
+def heading(file: str, title: str, note: str):
+    """A plain title bar: the title carries the weight, a short factual note sits on the right."""
+    s = Svg(1280, 104, title)
+    s.add(f'<rect x="1" y="1" width="1278" height="102" rx="18" fill="{BG}" stroke="{STROKE}"/>')
+    s.text("SG7", 44, 66, 40, title, TXT, ls=-1)
+    s.text("OF4", 1236, 64, 20, note, MUTED, anchor="end")
+    s.save(file)
 
 
 # ---------------------------------------------------------------- contact buttons
@@ -183,59 +160,52 @@ def button(file, label, sub, mark, color, alt, width=272, icon=None):
               f'stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>')
     else:
         s.text("SG7", 36, 43, 19 if len(mark) < 3 else 15, mark, "#ffffff", anchor="middle", ls=-0.5)
-    s.text("SG7", 72, 34, 23, label, TXT, ls=-0.3)
-    s.text("GM", 72, 56, 15, sub, MUTED)
-    # arrow
-    s.add(f'<g transform="translate({width - 36} 36)" stroke="{EMBER}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+    s.text("SG7", 72, 33, 22, label, TXT, ls=-0.3)
+    s.text("OF4", 72, 55, 16, sub, MUTED)
+    s.add(f'<g transform="translate({width - 36} 36)" stroke="{BLUE_LIGHT}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">'
           '<path d="M-6 6 L6 -6"/><path d="M-3 -6 H6 V3"/></g>')
     s.save(file)
 
 
 def place_chip():
     s = Svg(272, 72, "Based in Islamabad, Pakistan (UTC+5), working remotely")
-    s.add(f'<rect x="1" y="1" width="270" height="70" rx="35" fill="{BG}" stroke="{STROKE}" stroke-dasharray="5 5"/>')
-    # pin
-    s.add(f'<g transform="translate(36 36)"><path d="M0 14 C-9 3 -11 -1 -11 -5 A11 11 0 0 1 11 -5 C11 -1 9 3 0 14 Z" fill="{INDIGO}"/><circle cx="0" cy="-5" r="4" fill="{BG}"/></g>')
-    s.text("SG7", 72, 34, 23, "Islamabad, PK", TXT, ls=-0.3)
-    s.text("GM", 72, 56, 15, "UTC+5 · remote", MUTED)
+    s.add(f'<rect x="1" y="1" width="270" height="70" rx="35" fill="{BG}" stroke="{STROKE}"/>')
+    s.add(f'<g transform="translate(36 36)"><path d="M0 14 C-9 3 -11 -1 -11 -5 A11 11 0 0 1 11 -5 C11 -1 9 3 0 14 Z" fill="{BLUE}"/><circle cx="0" cy="-5" r="4" fill="{BG}"/></g>')
+    s.text("SG7", 72, 33, 22, "Islamabad, PK", TXT, ls=-0.3)
+    s.text("OF4", 72, 55, 16, "UTC+5 · remote", MUTED)
     s.save("btn-place.svg")
 
 
-# ---------------------------------------------------------------- what I do
+# ---------------------------------------------------------------- what I do: one list, title left, detail right
 WHAT = [
-    ("01", "Lead products", "Full stack products, internal platforms and client websites at Allure Digital, from the technical plan to production."),
-    ("02", "Business software", "Finance, CRM, ERP, HR, payroll, invoicing, property, dispatch and compliance systems."),
-    ("03", "AI automation", "n8n workflows, Grok and xAI bots, LLM integrations and AI-assisted content and SEO tooling."),
-    ("04", "CMS platforms", "Custom WordPress themes and plugins, plus AVAULT, a headless CMS that runs many of our client sites."),
-    ("05", "Delivery at scale", None),
-    ("06", "DevOps", "AWS and Linux servers with Nginx, PM2 and Docker, plus the CI/CD behind 1001 ToolBox, Brothers Fix, Manhattan Lead and 98 Clean Teams."),
+    ("Lead products", "Full stack products, internal platforms and client websites at Allure Digital, from the technical plan to production."),
+    ("Business software", "Finance, CRM, ERP, HR, payroll, invoicing, property, dispatch and compliance systems."),
+    ("AI automation", "n8n workflows, Grok and xAI bots, LLM integrations and AI-assisted content and SEO tooling."),
+    ("CMS platforms", "Custom WordPress themes and plugins, plus AVAULT, a headless CMS that runs many of our client sites."),
+    ("Delivery at scale", "50+ production websites and 400+ localized service and landing pages."),
+    ("DevOps", "AWS and Linux servers with Nginx, PM2 and Docker, plus the CI/CD behind 1001 ToolBox, Brothers Fix, Manhattan Lead and 98 Clean Teams."),
 ]
 
 
 def what_i_do():
-    alt = "What I do: " + "; ".join(f"{t}: {d}" for _, t, d in WHAT if d) + "; Delivery at scale: 50+ production websites and 400+ localized service and landing pages."
-    cw, ch, gap = 413, 292, 20
-    s = Svg(1280, ch * 2 + gap, alt)
-    ember_gradient(s)
-    for i, (num, title, desc) in enumerate(WHAT):
-        x, y = (i % 3) * (cw + gap) + 1, (i // 3) * (ch + gap) + 1
-        special = desc is None
-        s.add(f'<rect x="{x}" y="{y}" width="{cw - 2}" height="{ch - 2}" rx="20" fill="{CARD if not special else BG}" stroke="{STROKE}"/>')
-        s.add(f'<rect x="{x + 32}" y="{y}" width="56" height="3" rx="1.5" fill="url(#eg)"/>')
-        s.text("GM", x + 32, y + 48, 15, num, EMBER)
-        s.text("SG7", x + 32, y + 92, 30, title, TXT, ls=-0.6)
-        if special:
-            for j, (big, small) in enumerate([("50+", "production websites"), ("400+", "localized service pages")]):
-                bx = x + 32 + j * 180
-                s.text("SG7", bx, y + 196, 70, big, "url(#eg)", ls=-2)
-                s.text("OF4", bx, y + 234, 19, small, TXT2)
-        else:
-            for k, line in enumerate(wrap("OF4", desc, 21, cw - 64)):
-                s.text("OF4", x + 32, y + 142 + k * 31, 21, line, TXT2)
+    alt = "What I do: " + "; ".join(f"{t}: {d}" for t, d in WHAT)
+    left, col, right, pad, lh = 44, 420, 1236, 30, 32
+    rows = [(t, wrap("OF4", d, 21, right - col)) for t, d in WHAT]
+    heights = [pad * 2 + max(len(lines), 1) * lh - (lh - 26) for _, lines in rows]
+    s = Svg(1280, sum(heights) + 2, alt)
+    s.add(f'<rect x="1" y="1" width="1278" height="{s.h - 2}" rx="20" fill="{BG}" stroke="{STROKE}"/>')
+    y = 1
+    for i, ((title, lines), h) in enumerate(zip(rows, heights)):
+        if i:
+            s.add(f'<rect x="{left}" y="{y}" width="{right - left}" height="1" fill="{STROKE}"/>')
+        s.text("SG7", left, y + pad + 24, 26, title, TXT, ls=-0.5)
+        for k, line in enumerate(lines):
+            s.text("OF4", col, y + pad + 22 + k * lh, 21, line, TXT2)
+        y += h
     s.save("what-i-do.svg")
 
 
-# ---------------------------------------------------------------- tech stack
+# ---------------------------------------------------------------- tech stack: one panel, a row per group
 STACK = [
     ("Front end", "nextjs,react,ts,js,vue,tailwind,bootstrap,vite,threejs", ["GSAP", "Expo / React Native"]),
     ("Back end & AI", "nodejs,express,php,laravel,py,fastapi,django,flask,mongodb,mysql,prisma,redis", ["n8n", "OpenAI", "Grok / xAI", "Claude"]),
@@ -258,35 +228,28 @@ def icon(name: str) -> str:
 
 
 def stack():
-    size, gap, left, pad = 66, 14, 300, 30
-    per_row = (1280 - left - pad + gap) // (size + gap)
-    cards, y = [], 1
-    for title, ids, chips in STACK:
+    size, gap, left, col, right, pad = 60, 14, 44, 320, 1236, 32
+    per_row = (right - col + gap) // (size + gap)
+    groups = []
+    for title, ids, extra in STACK:
         ids = ids.split(",")
-        rows = -(-len(ids) // per_row)
-        h = pad + rows * (size + gap) - gap + 18 + 34 + pad
-        cards.append((y, h, title, ids, chips))
-        y += h + 16
-    alt = "Tech stack. " + " ".join(f"{t}: {', '.join(ICON_NAMES[i] for i in ids.split(','))}, {', '.join(c)}." for t, ids, c in STACK)
-    s = Svg(1280, y - 15, alt)
-    ember_gradient(s)
-    for n, (y, h, title, ids, chips) in enumerate(cards, 1):
-        s.add(f'<rect x="1" y="{y}" width="1278" height="{h}" rx="20" fill="{CARD}" stroke="{STROKE}"/>')
-        s.add(f'<rect x="1" y="{y + 28}" width="3" height="56" rx="1.5" fill="url(#eg)"/>')
-        s.text("GM", 34, y + 46, 14, f"0{n} / {len(ids) + len(chips)} tools", EMBER)
-        for k, line in enumerate(wrap("SG7", title, 27, left - 60)):
-            s.text("SG7", 34, y + 82 + k * 32, 27, line, TXT, ls=-0.5)
-        for i, name in enumerate(ids):
-            ix = left + (i % per_row) * (size + gap)
-            iy = y + pad + (i // per_row) * (size + gap)
+        n_rows = -(-len(ids) // per_row)
+        groups.append((title, ids, extra, pad + n_rows * (size + gap) - gap + 20 + 22 + pad))
+    alt = "Tech stack. " + " ".join(f"{t}: {', '.join(ICON_NAMES[i] for i in ids)}, {', '.join(c)}." for t, ids, c, _ in groups)
+    s = Svg(1280, sum(g[3] for g in groups) + 2, alt)
+    s.add(f'<rect x="1" y="1" width="1278" height="{s.h - 2}" rx="20" fill="{BG}" stroke="{STROKE}"/>')
+    y = 1
+    for i, (title, ids, extra, h) in enumerate(groups):
+        if i:
+            s.add(f'<rect x="{left}" y="{y}" width="{right - left}" height="1" fill="{STROKE}"/>')
+        s.text("SG7", left, y + pad + 26, 26, title, TXT, ls=-0.5)
+        s.text("OF4", left, y + pad + 56, 17, f"{len(ids) + len(extra)} tools", MUTED)
+        for k, name in enumerate(ids):
+            ix = col + (k % per_row) * (size + gap)
+            iy = y + pad + (k // per_row) * (size + gap)
             s.add(f'<image x="{ix}" y="{iy}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{icon(name)}"><title>{ICON_NAMES[name]}</title></image>')
-        cy = y + h - pad - 34
-        cx = left
-        for c in chips:
-            w = text_width("GM", c, 14) + 30
-            s.add(f'<rect x="{cx}" y="{cy}" width="{w:.1f}" height="34" rx="17" fill="{BG}" stroke="{STROKE}"/>')
-            s.text("GM", cx + 15, cy + 22, 14, c, TXT2)
-            cx += w + 10
+        s.text("OF4", col, y + h - pad - 2, 18, "Also " + "  ·  ".join(extra), TXT2)
+        y += h
     s.save("stack.svg")
 
 
@@ -306,69 +269,50 @@ def experience():
     row, top = 100, 46
     alt = "Experience: " + "; ".join(f"{a} to {b}: {r}, {c}" for a, b, r, c in JOBS)
     s = Svg(1280, top * 2 + row * (len(JOBS) - 1) + 30, alt)
-    ember_gradient(s)
-    s.defs.append(f'<linearGradient id="vl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{EMBER}"/><stop offset=".35" stop-color="{INDIGO}"/><stop offset="1" stop-color="{STROKE}"/></linearGradient>')
     s.add(f'<rect x="1" y="1" width="1278" height="{s.h - 2}" rx="20" fill="{BG}" stroke="{STROKE}"/>')
-    dot_grid(s, 760, 20, 500, s.h - 40, "dg2")
     lx = 330
-    s.add(f'<rect x="{lx - 1}" y="{top + 10}" width="2" height="{row * (len(JOBS) - 1)}" fill="url(#vl)"/>')
+    s.add(f'<rect x="{lx - 1}" y="{top + 10}" width="2" height="{row * (len(JOBS) - 1)}" fill="{STROKE}"/>')
     for i, (a, b, role, where) in enumerate(JOBS):
         y = top + 16 + i * row
         current = b == "now"
-        s.text("GM", lx - 34, y + 5, 18, f"{a} – {b}", EMBER2 if current else MUTED, anchor="end")
+        s.text("GM", lx - 34, y + 5, 17, f"{a} – {b}", BLUE_LIGHT if current else MUTED, anchor="end")
         if current:
-            s.add(f'<circle class="pulse" cx="{lx}" cy="{y - 1}" r="13" fill="{EMBER}" opacity=".35"/>')
-            s.add(f'<circle cx="{lx}" cy="{y - 1}" r="7" fill="{EMBER}"/>')
+            s.add(f'<circle cx="{lx}" cy="{y - 1}" r="7" fill="{BLUE_LIGHT}"/>')
         else:
-            s.add(f'<circle cx="{lx}" cy="{y - 1}" r="6" fill="{BG}" stroke="{INDIGO}" stroke-width="2.5"/>')
+            s.add(f'<circle cx="{lx}" cy="{y - 1}" r="6" fill="{BG}" stroke="{BLUE}" stroke-width="2.5"/>')
         s.text("SG7", lx + 36, y + 8, 29, role, TXT, ls=-0.5)
         s.text("OF4", lx + 36, y + 40, 20, where, TXT2)
         if current:
             px = lx + 36 + text_width("SG7", role, 29, -0.5) + 16
-            s.add(f'<rect x="{px:.1f}" y="{y - 14}" width="62" height="26" rx="13" fill="{EMBER}" fill-opacity=".14" stroke="{EMBER}" stroke-opacity=".6"/>')
-            s.text("GM", px + 31, y + 4, 13, "now", EMBER2, anchor="middle")
+            s.add(f'<rect x="{px:.1f}" y="{y - 14}" width="58" height="26" rx="13" fill="none" stroke="{BLUE}"/>')
+            s.text("OF6", px + 29, y + 4, 14, "now", BLUE_LIGHT, anchor="middle")
     s.save("experience.svg")
 
 
-# ---------------------------------------------------------------- call to action
+# ---------------------------------------------------------------- closing card (the buttons under it in the README are the links)
 def cta():
-    s = Svg(1280, 300, f"Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com, phone or WhatsApp {PHONE}")
-    ember_gradient(s)
-    s.defs.append(f'<radialGradient id="glow" cx=".12" cy="1" r=".9"><stop offset="0" stop-color="{EMBER}" stop-opacity=".38"/><stop offset=".5" stop-color="{EMBER}" stop-opacity=".06"/><stop offset="1" stop-color="{EMBER}" stop-opacity="0"/></radialGradient>'
-                  f'<radialGradient id="glow2" cx=".95" cy="0" r=".7"><stop offset="0" stop-color="{INDIGO}" stop-opacity=".22"/><stop offset="1" stop-color="{INDIGO}" stop-opacity="0"/></radialGradient>'
-                  '<clipPath id="cc"><rect x="1" y="1" width="1278" height="298" rx="22"/></clipPath>')
-    s.add(f'<g clip-path="url(#cc)"><rect width="1280" height="300" fill="{BG}"/><rect width="1280" height="300" fill="url(#glow)"/><rect width="1280" height="300" fill="url(#glow2)"/></g>')
-    dot_grid(s, 760, 24, 500, 252, "dg3")
-    s.add(f'<rect x="1" y="1" width="1278" height="298" rx="22" fill="none" stroke="{STROKE}"/>')
-    s.add(f'<circle class="pulse" cx="64" cy="72" r="5" fill="{EMBER}"/>')
-    s.text("GM", 80, 77, 16, "open to work", EMBER2)
-    s.text("SG7", 58, 150, 62, "Let’s build something.", TXT, ls=-2)
-    s.text("OF4", 60, 192, 22, "Product engineering, technical leadership and freelance work.", TXT2)
-    label = "theehteshamali@gmail.com"
-    w = text_width("SG7", label, 20) + 84
-    s.add(f'<rect x="60" y="216" width="{w:.1f}" height="50" rx="25" fill="url(#eg)"/>')
-    s.text("SG7", 86, 248, 20, label, "#ffffff", ls=-0.2)
-    s.add(f'<g transform="translate({60 + w - 32:.1f} 241)" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-6 6 L6 -6"/><path d="M-3 -6 H6 V3"/></g>')
-    # phone / WhatsApp pill beside the email
-    px = 60 + w + 14
-    plabel = f"{PHONE}  ·  phone & WhatsApp"
-    pw = text_width("SG5", plabel, 19) + 76
-    s.add(f'<rect x="{px:.1f}" y="217" width="{pw:.1f}" height="48" rx="24" fill="{CARD}" stroke="{STROKE}"/>')
-    s.add(f'<g transform="translate({px + 30:.1f} 241) scale(.78) translate(-12 -12)" fill="none" stroke="{EMBER2}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{ICONS["phone"]}</g>')
-    s.text("SG5", px + 54, 248, 19, plabel, TXT)
+    s = Svg(1280, 236, f"Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com, phone or WhatsApp {PHONE}")
+    s.add(f'<rect x="1" y="1" width="1278" height="234" rx="20" fill="{BG}" stroke="{STROKE}"/>')
+    s.text("SG7", 58, 112, 60, "Let’s build something.", TXT, ls=-2)
+    s.text("OF4", 60, 156, 22, "Open to product engineering, technical leadership and freelance work.", TXT2)
+    s.text("OF4", 60, 196, 20, f"theehteshamali@gmail.com   ·   {PHONE}, phone and WhatsApp", BLUE_LIGHT)
     s.save("cta.svg")
 
 
 if __name__ == "__main__":
-    for args in [("01", "What I do", "// what-i-do"), ("02", "Tech stack", "// stack.json"), ("03", "Products I’ve built", "// shipped"),
-                 ("04", "Websites", "// 50+ live"), ("05", "Experience", "// 9+ years"), ("06", "GitHub activity", "// private work counted")]:
+    for args in [("h-01.svg", "What I do", "Products, platforms and the servers they run on"),
+                 ("h-02.svg", "Tech stack", "What I ship with"),
+                 ("h-03.svg", "Products I’ve built", "20+ products, most in private repositories"),
+                 ("h-04.svg", "Websites", "50+ live sites"),
+                 ("h-05.svg", "Experience", "9+ years"),
+                 ("h-06.svg", "GitHub activity", "Updated every day")]:
         heading(*args)
-    w = int(max(text_width("GM", t, 15) for t in ("theehteshamali@gmail.com", PHONE)) + 72 + 64)
-    button("btn-email.svg", "Email", "theehteshamali@gmail.com", "", EMBER, "Email theehteshamali@gmail.com", w, "mail")
-    button("btn-phone.svg", "Phone", PHONE, "", "#6366f1", f"Call {PHONE}", w, "phone")
+    w = int(max(text_width("OF4", t, 16) for t in ("theehteshamali@gmail.com", PHONE)) + 72 + 64)
+    button("btn-email.svg", "Email", "theehteshamali@gmail.com", "", BLUE_DEEP, "Email theehteshamali@gmail.com", w, "mail")
+    button("btn-phone.svg", "Phone", PHONE, "", "#5d78a1", f"Call {PHONE}", w, "phone")
     button("btn-whatsapp.svg", "WhatsApp", PHONE, "", "#25D366", f"WhatsApp {PHONE}", w, "chat")
     button("btn-linkedin.svg", "LinkedIn", "ehteshamaliii", "in", "#0A66C2", "LinkedIn: ehteshamaliii")
-    button("btn-behance.svg", "Behance", "design portfolio", "Be", "#1769FF", "Behance: design portfolio")
+    button("btn-behance.svg", "Behance", "Design portfolio", "Be", "#1769FF", "Behance: design portfolio")
     button("btn-upwork.svg", "Upwork", "5.0 rating", "Up", "#14A800", "Upwork: 5.0 rating")
     place_chip()
     what_i_do()

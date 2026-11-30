@@ -13,8 +13,7 @@ import os
 import re
 import urllib.request
 
-from build_readme_svgs import (BG, CARD, EMBER, EMBER2, INDIGO, MUTED, STROKE, TXT, TXT2, Svg, dot_grid,
-                               ember_gradient, text_width)
+from build_readme_svgs import BG, CARD, MUTED, STROKE, TXT, TXT2, Svg, text_width
 
 USER = "ehteshamaliii"
 TOKEN = os.environ.get("GH_TOKEN", "").strip()
@@ -95,7 +94,7 @@ def streaks(days: dict[dt.date, int], today: dt.date):
 
 
 # ---------------------------------------------------------------- drawing
-LEVELS = ["#16223b", "#5b2410", "#9c3a0f", EMBER, EMBER2]
+LEVELS = ["#16223b", "#2c3e68", "#425b87", "#5d78a1", "#7f9cc9"]  # banner blues
 
 
 def shade(hex_color: str, f: float) -> str:
@@ -130,35 +129,31 @@ def build():
            f"current streak {cur[0] if cur else 0} days, longest streak {best} days, busiest day {last_year[top_day]} contributions. "
            "Top languages: " + ", ".join(n for n, _, _ in langs[:6]) + ".")
     s = Svg(W, H, alt)
-    ember_gradient(s)
-    s.add(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="22" fill="{BG}" stroke="{STROKE}"/>')
-    dot_grid(s, 700, 20, 560, 200, "adg")
-
-    # stat tiles
-    tiles = [
-        (f"{total_year:,}", "contributions", "in the last year"),
-        (f"{cur[0] if cur else 0}", "day streak", f"since {day(cur[1])} · weekends skipped" if cur else "weekends skipped"),
-        (f"{best}", "longest streak", fmt_span(*best_span) if best_span else ""),
-        (f"{last_year[top_day]}", "busiest day", f"{day(top_day)}, {top_day.year}"),
+    s.add(f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="20" fill="{BG}" stroke="{STROKE}"/>')
+    # one row of figures, divided by hairlines (no tiles)
+    figures = [
+        (f"{total_year:,}", "contributions in the last year", f"{total_all:,} since {since:%b %Y}"),
+        (f"{cur[0] if cur else 0} days", "current streak", f"since {day(cur[1])}, weekends skipped" if cur else "weekends skipped"),
+        (f"{best} days", "longest streak", fmt_span(*best_span) if best_span else ""),
+        (f"{last_year[top_day]}", "on the busiest day", f"{day(top_day)}, {top_day.year}"),
     ]
-    tw, gap = (W - 64 - 3 * 16) / 4, 16
-    for i, (big, label, sub) in enumerate(tiles):
-        x = 32 + i * (tw + gap)
-        s.add(f'<rect x="{x:.1f}" y="32" width="{tw:.1f}" height="168" rx="18" fill="{CARD}" stroke="{STROKE}"/>')
-        if i == 1:
-            s.add(f'<circle class="pulse" cx="{x + tw - 30:.1f}" cy="58" r="6" fill="{EMBER}"/>')
-        s.text("SG7", x + 26, 108, 58, big, "url(#eg)" if i in (0, 1) else TXT, ls=-2)
-        s.text("SG7", x + 26, 144, 21, label, TXT2, ls=-0.3)
-        s.text("GM", x + 26, 174, 14, sub, MUTED)
-
+    fw = (W - 88) / 4
+    for i, (big, label, sub) in enumerate(figures):
+        x = 44 + i * fw + (28 if i else 0)
+        if i:
+            s.add(f'<rect x="{44 + i * fw:.1f}" y="44" width="1" height="128" fill="{STROKE}"/>')
+        s.text("SG7", x, 98, 48, big, TXT, ls=-1.5)
+        s.text("OF4", x, 134, 19, label, TXT2)
+        s.text("GM", x, 162, 14, sub, MUTED)
+    s.add(f'<rect x="44" y="208" width="{W - 88}" height="1" fill="{STROKE}"/>')
     # 3D calendar (oblique): weeks run left to right, weekdays step back and up
-    s.text("SG7", 32, 252, 24, "Contribution calendar", TXT, ls=-0.4)
-    s.text("GM", 32, 278, 14, f"{total_all:,} since {since:%b %Y} · private work counted", MUTED)
+    s.text("SG7", 44, 258, 24, "Contribution calendar", TXT, ls=-0.4)
+    s.text("OF4", 44, 284, 17, "Private work is counted, without naming the repositories", MUTED)
     start = year_ago - dt.timedelta(days=(year_ago.weekday() + 1) % 7)  # back to Sunday
     weeks = ((today - start).days // 7) + 1
     dx, dy, maxh = 7.0, -10.0, 112
-    cw = (W - 40 - 32 - 6 * dx) / weeks  # weeks fill the full width
-    ox, oy = 40, 494
+    cw = (W - 44 - 44 - 6 * dx) / weeks  # weeks fill the full width
+    ox, oy = 44, 494
     peak = max(max(last_year.values()), 1)
     q = sorted(n for n in last_year.values() if n > 0) or [1]
     cuts = [q[int(len(q) * p)] for p in (0.25, 0.5, 0.75)]
@@ -184,8 +179,8 @@ def build():
         top = f"M{x:.1f} {y - h:.1f} l{dx:.1f} {dy:.1f} h{w:.1f} l{-dx:.1f} {-dy:.1f} z"
         front = f"M{x:.1f} {y - h:.1f} h{w:.1f} v{h:.1f} h{-w:.1f} z"
         side = f"M{x + w:.1f} {y - h:.1f} l{dx:.1f} {dy:.1f} v{h:.1f} l{-dx:.1f} {-dy:.1f} z"
-        s.add(f'<path d="{front}" fill="{shade(col, 0.78)}"/><path d="{side}" fill="{shade(col, 0.55)}"/>'
-              f'<path d="{top}" fill="{shade(col, 1.18) if n else col}"><title>{n} on {d:%b %d, %Y}</title></path>')
+        s.add(f'<path d="{front}" fill="{shade(col, 0.80)}"/><path d="{side}" fill="{shade(col, 0.62)}"/>'
+              f'<path d="{top}" fill="{col}"><title>{n} on {d:%b %d, %Y}</title></path>')
     # month labels under the front row
     seen = set()
     for wk in range(weeks):
@@ -194,19 +189,19 @@ def build():
             seen.add((d.year, d.month))
             s.text("GM", ox + wk * cw, oy + 30, 13, d.strftime("%b"), MUTED)
     # legend
-    lx = W - 32 - 5 * 22 - 44
-    s.text("GM", lx - 10, 258, 13, "less", MUTED, anchor="end")
+    lx = W - 44 - 5 * 22 - 44
+    s.text("OF4", lx - 10, 258, 15, "less", MUTED, anchor="end")
     for i, c in enumerate(LEVELS):
         s.add(f'<rect x="{lx + i * 22}" y="245" width="16" height="16" rx="4" fill="{c}"/>')
-    s.text("GM", lx + 5 * 22 + 4, 258, 13, "more", MUTED)
+    s.text("OF4", lx + 5 * 22 + 4, 258, 15, "more", MUTED)
 
     # languages
     ly = 582
-    s.text("SG7", 32, ly, 24, "Languages", TXT, ls=-0.4)
-    s.text("GM", W - 32, ly, 14, "by code size in my public repositories", MUTED, anchor="end")
+    s.text("SG7", 44, ly, 24, "Languages", TXT, ls=-0.4)
+    s.text("OF4", W - 44, ly, 17, "By code size, public repositories", MUTED, anchor="end")
     total = sum(x[2] for x in langs) or 1
     top = langs[:6]
-    bx, bw, by = 32, W - 64, ly + 22
+    bx, bw, by = 44, W - 88, ly + 22
     s.add(f'<clipPath id="lb"><rect x="{bx}" y="{by}" width="{bw}" height="14" rx="7"/></clipPath>')
     s.add(f'<rect x="{bx}" y="{by}" width="{bw}" height="14" rx="7" fill="{CARD}"/>')
     cx = bx

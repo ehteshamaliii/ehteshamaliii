@@ -16,19 +16,19 @@
 
 <br>
 
-<img src="assets/ui/h-01.svg" alt="01. What I do" width="100%">
+<img src="assets/ui/h-01.svg" alt="What I do" width="100%">
 
 <img src="assets/ui/what-i-do.svg" alt="Lead products end to end at Allure Digital; business software (finance, CRM, ERP, HR, payroll, invoicing, property, dispatch, compliance); AI automation (n8n, Grok/xAI bots, LLM integrations); CMS platforms (WordPress themes and plugins, the AVAULT headless CMS); 50+ production websites and 400+ localized pages; DevOps on AWS and Linux with Nginx, PM2, Docker and CI/CD" width="100%">
 
 <br>
 
-<img src="assets/ui/h-02.svg" alt="02. Tech stack" width="100%">
+<img src="assets/ui/h-02.svg" alt="Tech stack" width="100%">
 
 <img src="assets/ui/stack.svg" alt="Tech stack. Front end: Next.js, React, TypeScript, JavaScript, Vue, Tailwind CSS, Bootstrap, Vite, Three.js, GSAP, Expo. Back end and AI: Node.js, Express, PHP, Laravel, Python, FastAPI, Django, Flask, MongoDB, MySQL, Prisma, Redis, n8n, OpenAI, Grok, Claude. DevOps: AWS, Nginx, Docker, Linux, Git, GitHub Actions, WordPress, Electron, PM2, CI/CD, server management, technical SEO" width="100%">
 
 <br>
 
-<img src="assets/ui/h-03.svg" alt="03. Products I've built" width="100%">
+<img src="assets/ui/h-03.svg" alt="Products I've built" width="100%">
 
 > Previews play on their own; click one for the full 20-second video. Most of these live in private client or company repositories, so only the public ones are linked.
 
@@ -226,7 +226,7 @@
 
 <br>
 
-<img src="assets/ui/h-04.svg" alt="04. Websites" width="100%">
+<img src="assets/ui/h-04.svg" alt="Websites" width="100%">
 
 <table>
   <tr>
@@ -255,18 +255,24 @@
 
 <br>
 
-<img src="assets/ui/h-05.svg" alt="05. Experience" width="100%">
+<img src="assets/ui/h-05.svg" alt="Experience" width="100%">
 
 <img src="assets/ui/experience.svg" alt="Experience: Aug 2025 to now, Manager Software Developer, Allure Digital; Sep 2024 to Aug 2025, Senior Executive Web Developer, Allure Digital; 2024 to now, Independent Web Developer on Upwork (5.0 rating); Jan to Sep 2024, Senior Full Stack Developer, Dynamics Solutions; Feb 2022 to Dec 2023, Backend Developer, BigBookCloud; Mar 2018 to Jan 2022, Graphic Designer, Elaan Marketing; Aug 2016 to Mar 2018, Junior Front End Developer, Techcity" width="100%">
 
 <br>
 
-<img src="assets/ui/h-06.svg" alt="06. GitHub activity" width="100%">
+<img src="assets/ui/h-06.svg" alt="GitHub activity" width="100%">
 
 <img src="assets/ui/activity.svg" alt="GitHub activity: contributions in the last year, current and longest streak, busiest day, a 3D contribution calendar and top languages. Private work is counted." width="100%">
 
-<p align="center"><img src="https://komarev.com/ghpvc/?username=ehteshamaliii&color=e15000&style=flat-square&label=Profile+views" alt="Profile views"></p>
+<p align="center"><img src="https://hits.sh/github.com/ehteshamaliii.svg?style=for-the-badge&label=Profile%20views&color=425b87&labelColor=0f1a30&extraCount=38" alt="Profile views" height="40"></p>
 
 <br>
 
-<a href="mailto:theehteshamali@gmail.com"><img src="assets/ui/cta.svg" alt="Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com" width="100%"></a>
+<img src="assets/ui/cta.svg" alt="Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com, phone or WhatsApp +92 305 4785597" width="100%">
+
+<p align="center">
+  <a href="mailto:theehteshamali@gmail.com"><img src="assets/ui/btn-email.svg" alt="Email theehteshamali@gmail.com" height="46"></a>
+  <a href="tel:+923054785597"><img src="assets/ui/btn-phone.svg" alt="Call +92 305 4785597" height="46"></a>
+  <a href="https://wa.me/923054785597"><img src="assets/ui/btn-whatsapp.svg" alt="WhatsApp +92 305 4785597" height="46"></a>
+</p>
