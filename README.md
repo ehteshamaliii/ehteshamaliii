@@ -308,10 +308,17 @@
 ## 📈 GitHub stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=ehteshamaliii&theme=github-dark-blue&hide_border=true&border_radius=10" alt="GitHub streak" height="180">
+  <img src="https://streak-stats.demolab.com?user=ehteshamaliii&theme=github-dark-blue&hide_border=true&border_radius=10&exclude_days=Sat,Sun" alt="GitHub streak" height="180">
 </p>
 <p align="center">
-  <img src="metrics.svg" alt="GitHub stats, languages, coding habits and contribution calendar, private work included">
+  <img src="metrics-stats.svg" alt="GitHub stats" width="49%">
+  <img src="metrics-languages.svg" alt="Most used languages" width="49%">
+</p>
+<p align="center">
+  <img src="metrics-habits.svg" alt="Coding habits" width="98%">
+</p>
+<p align="center">
+  <img src="metrics-calendar.svg" alt="3D contribution calendar for the last year, private work included" width="98%">
 </p>
 <p align="center"><img src="https://komarev.com/ghpvc/?username=ehteshamaliii&color=e15000&style=flat-square&label=Profile+views" alt="Profile views"></p>
 
