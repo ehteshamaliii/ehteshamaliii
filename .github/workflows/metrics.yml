@@ -1,0 +1,61 @@
+# Builds metrics.svg (GitHub stats, languages, coding habits, contribution calendar, achievements)
+# with the METRICS_TOKEN secret, so private repositories and contributions are counted.
+# Only totals are shown; no private repository names.
+name: Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # every day at 05:00 Pakistan time
+  workflow_dispatch: # run it by hand from the Actions tab
+  push:
+    branches: [main]
+    paths: [".github/workflows/metrics.yml"]
+
+permissions:
+  contents: write # lets the job commit metrics.svg back to the repo
+
+concurrency:
+  group: metrics
+  cancel-in-progress: true
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      # pinned to the v3.34 release commit, so new code never runs with the token unseen
+      - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          committer_message: "chore: update metrics"
+          filename: metrics.svg
+          user: ehteshamaliii
+          template: classic
+          config_timezone: Asia/Karachi
+          config_octicon: yes
+          base: header, activity, community, repositories, metadata
+          # the fine-grained token only reaches repositories you own
+          repositories_affiliations: owner
+
+          # 3D contribution calendar with streak and daily average
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # most used languages, private repositories included
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+
+          # when and how you code (hours, days, indentation)
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_days: 14
+          plugin_habits_facts: yes
+          plugin_habits_charts: no
+
+          # badges such as Contributor, Developer, Manager
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+          plugin_achievements_limit: 8
