@@ -3,74 +3,34 @@
 </p>
 
 <p align="center">
-  <strong>Full Stack Developer & Product Lead</strong><br>
-  9+ years across web development, product engineering and digital design.<br>
-  I build production platforms, AI automation, business systems, custom CMS solutions and websites that convert.
+  <a href="mailto:theehteshamali@gmail.com"><img src="assets/ui/btn-email.svg" alt="Email theehteshamali@gmail.com" height="46"></a>
+  <a href="tel:+923054785597"><img src="assets/ui/btn-phone.svg" alt="Call +92 305 4785597" height="46"></a>
+  <a href="https://wa.me/923054785597"><img src="assets/ui/btn-whatsapp.svg" alt="WhatsApp +92 305 4785597" height="46"></a>
 </p>
-
 <p align="center">
-  <a href="mailto:theehteshamali@gmail.com"><img src="https://img.shields.io/badge/Email-theehteshamali%40gmail.com-0F172A?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://www.linkedin.com/in/ehteshamaliii/"><img src="https://img.shields.io/badge/LinkedIn-ehteshamaliii-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://www.behance.net/ehteshamaliii"><img src="https://img.shields.io/badge/Behance-ehteshamaliii-1769FF?style=flat-square&logo=behance&logoColor=white" alt="Behance"></a>
-  <a href="https://www.upwork.com/freelancers/~01f2c60a728bda5482"><img src="https://img.shields.io/badge/Upwork-5.0%20rating-14A800?style=flat-square&logo=upwork&logoColor=white" alt="Upwork 5.0 rating"></a>
-  <img src="https://img.shields.io/badge/Based%20in-Islamabad%2C%20PK-334155?style=flat-square" alt="Islamabad, Pakistan">
+  <a href="https://www.linkedin.com/in/ehteshamaliii/"><img src="assets/ui/btn-linkedin.svg" alt="LinkedIn" height="40"></a>
+  <a href="https://www.behance.net/ehteshamaliii"><img src="assets/ui/btn-behance.svg" alt="Behance" height="40"></a>
+  <a href="https://www.upwork.com/freelancers/~01f2c60a728bda5482"><img src="assets/ui/btn-upwork.svg" alt="Upwork, 5.0 rating" height="40"></a>
+  <img src="assets/ui/btn-place.svg" alt="Based in Islamabad, Pakistan" height="40">
 </p>
 
----
+<br>
 
-## 🧭 What I do
+<img src="assets/ui/h-01.svg" alt="01. What I do" width="100%">
 
-- **Lead products end to end**: full stack products, internal platforms and client websites at [Allure Digital](https://alluredigital.net), from technical planning to production.
-- **Ship business software**: finance, CRM, ERP, HR, payroll, invoicing, property, dispatch and compliance systems.
-- **Build AI automation**: n8n workflows, Grok/xAI bots, LLM integrations and AI-assisted content and SEO tooling.
-- **Engineer CMS platforms**: custom WordPress themes and plugins, plus a MongoDB-backed headless CMS (AVAULT) that runs many of our client sites.
-- **Deliver at scale**: 50+ production websites and 400+ localized service and landing pages.
-- **Run the DevOps**: I manage the production servers and CI/CD pipelines behind 1001 ToolBox, Brothers Fix, Manhattan Lead, 98 Clean Teams and our other platforms, on AWS and Linux with Nginx, PM2 and Docker.
+<img src="assets/ui/what-i-do.svg" alt="Lead products end to end at Allure Digital; business software (finance, CRM, ERP, HR, payroll, invoicing, property, dispatch, compliance); AI automation (n8n, Grok/xAI bots, LLM integrations); CMS platforms (WordPress themes and plugins, the AVAULT headless CMS); 50+ production websites and 400+ localized pages; DevOps on AWS and Linux with Nginx, PM2, Docker and CI/CD" width="100%">
 
-## 🛠️ Tech stack
+<br>
 
-**Front end**<br>
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Vue](https://img.shields.io/badge/Vue-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat-square&logo=greensock&logoColor=black)
-![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
+<img src="assets/ui/h-02.svg" alt="02. Tech stack" width="100%">
 
-**Back end, data and AI**<br>
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![LLMs](https://img.shields.io/badge/LLMs-OpenAI%20%7C%20Grok%20%7C%20Claude-111827?style=flat-square)
+<img src="assets/ui/stack.svg" alt="Tech stack. Front end: Next.js, React, TypeScript, JavaScript, Vue, Tailwind CSS, Bootstrap, Vite, Three.js, GSAP, Expo. Back end and AI: Node.js, Express, PHP, Laravel, Python, FastAPI, Django, Flask, MongoDB, MySQL, Prisma, Redis, n8n, OpenAI, Grok, Claude. DevOps: AWS, Nginx, Docker, Linux, Git, GitHub Actions, WordPress, Electron, PM2, CI/CD, server management, technical SEO" width="100%">
 
-**DevOps, servers and deployment**<br>
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Server management](https://img.shields.io/badge/Server%20management-1F2937?style=flat-square&logo=serverfault&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-workflows-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![WordPress](https://img.shields.io/badge/WordPress-21759B?style=flat-square&logo=wordpress&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![PM2](https://img.shields.io/badge/PM2-2B037A?style=flat-square&logo=pm2&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Technical SEO](https://img.shields.io/badge/Technical%20SEO-0F766E?style=flat-square)
+<br>
 
----
+<img src="assets/ui/h-03.svg" alt="03. Products I've built" width="100%">
 
-## 🚀 Products I've built
-
-> Previews play automatically. Click one for the full 20-second video. 🔒 Most of these are private client or company repositories; links go to the public ones.
+> Previews play on their own; click one for the full 20-second video. Most of these live in private client or company repositories, so only the public ones are linked.
 
 ### Business operations software
 
@@ -264,7 +224,9 @@
 | **WordPress plugins** | AI content generation and scheduling, RankMath migration, custom fields/CPTs, quizzes, Elementor/Bricks widgets, MapLibre/SVG maps, mobile.de integration | PHP · WordPress |
 | **Pi Attendance** | Raspberry Pi biometric attendance | Python |
 
-## 🌐 Websites
+<br>
+
+<img src="assets/ui/h-04.svg" alt="04. Websites" width="100%">
 
 <table>
   <tr>
@@ -291,39 +253,20 @@
 
 **Also built:** Quest Mold &amp; Asbestos (3 versions), Hudson Waterfront, AirTight Insulation, Luxury Nails Lounge, Quality 1st Auto Repair
 
----
+<br>
 
-## 💼 Experience
+<img src="assets/ui/h-05.svg" alt="05. Experience" width="100%">
 
-| When | Role | Where |
-|---|---|---|
-| Aug 2025 to now | **Manager Software Developer** | Allure Digital (Remote, NJ, US) |
-| Sep 2024 to Aug 2025 | **Senior Executive Web Developer** | Allure Digital (Remote, NJ, US) |
-| 2024 to now | **Independent Web Developer** (5.0 rating) | Upwork |
-| Jan 2024 to Sep 2024 | **Senior Full Stack Developer** | Dynamics Solutions (Islamabad) |
-| Feb 2022 to Dec 2023 | **Backend Developer** | BigBookCloud (Islamabad) |
-| Mar 2018 to Jan 2022 | **Graphic Designer** | Elaan Marketing (Islamabad) |
-| Aug 2016 to Mar 2018 | **Junior Front End Developer** | Techcity (Lahore) |
+<img src="assets/ui/experience.svg" alt="Experience: Aug 2025 to now, Manager Software Developer, Allure Digital; Sep 2024 to Aug 2025, Senior Executive Web Developer, Allure Digital; 2024 to now, Independent Web Developer on Upwork (5.0 rating); Jan to Sep 2024, Senior Full Stack Developer, Dynamics Solutions; Feb 2022 to Dec 2023, Backend Developer, BigBookCloud; Mar 2018 to Jan 2022, Graphic Designer, Elaan Marketing; Aug 2016 to Mar 2018, Junior Front End Developer, Techcity" width="100%">
 
-## 📈 GitHub stats
+<br>
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=ehteshamaliii&theme=github-dark-blue&hide_border=true&border_radius=10&exclude_days=Sat,Sun" alt="GitHub streak" height="180">
-</p>
-<p align="center">
-  <img src="metrics-stats.svg" alt="GitHub stats" width="49%">
-  <img src="metrics-languages.svg" alt="Most used languages" width="49%">
-</p>
-<p align="center">
-  <img src="metrics-habits.svg" alt="Coding habits" width="98%">
-</p>
-<p align="center">
-  <img src="metrics-calendar.svg" alt="3D contribution calendar for the last year, private work included" width="98%">
-</p>
+<img src="assets/ui/h-06.svg" alt="06. GitHub activity" width="100%">
+
+<img src="assets/ui/activity.svg" alt="GitHub activity: contributions in the last year, current and longest streak, busiest day, a 3D contribution calendar and top languages. Private work is counted." width="100%">
+
 <p align="center"><img src="https://komarev.com/ghpvc/?username=ehteshamaliii&color=e15000&style=flat-square&label=Profile+views" alt="Profile views"></p>
 
-<p align="center"><sub>Most of my work lives in private client and company repositories. These stats count it too, without naming the repositories.</sub></p>
+<br>
 
----
-
-<p align="center"><sub>Open to product engineering, technical leadership and freelance work. Say hello at <a href="mailto:theehteshamali@gmail.com">theehteshamali@gmail.com</a>.</sub></p>
+<a href="mailto:theehteshamali@gmail.com"><img src="assets/ui/cta.svg" alt="Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com" width="100%"></a>
