@@ -94,7 +94,7 @@ def streaks(days: dict[dt.date, int], today: dt.date):
 
 
 # ---------------------------------------------------------------- drawing
-LEVELS = ["#16223b", "#2c3e68", "#425b87", "#5d78a1", "#7f9cc9"]  # banner blues
+LEVELS = ["#16223b", "#9be9a8", "#40c463", "#30a14e", "#216e39"]  # GitHub's greens: lighter = fewer, deeper = more
 
 
 def shade(hex_color: str, f: float) -> str:

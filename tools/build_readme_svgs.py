@@ -291,11 +291,10 @@ def experience():
 
 # ---------------------------------------------------------------- closing card (the buttons under it in the README are the links)
 def cta():
-    s = Svg(1280, 236, f"Let's build something. Open to product engineering, technical leadership and freelance work. Email theehteshamali@gmail.com, phone or WhatsApp {PHONE}")
-    s.add(f'<rect x="1" y="1" width="1278" height="234" rx="20" fill="{BG}" stroke="{STROKE}"/>')
+    s = Svg(1280, 200, "Let's build something. Open to product engineering, technical leadership and freelance work.")
+    s.add(f'<rect x="1" y="1" width="1278" height="198" rx="20" fill="{BG}" stroke="{STROKE}"/>')
     s.text("SG7", 58, 112, 60, "Let’s build something.", TXT, ls=-2)
     s.text("OF4", 60, 156, 22, "Open to product engineering, technical leadership and freelance work.", TXT2)
-    s.text("OF4", 60, 196, 20, f"theehteshamali@gmail.com   ·   {PHONE}, phone and WhatsApp", BLUE_LIGHT)
     s.save("cta.svg")
 
 
