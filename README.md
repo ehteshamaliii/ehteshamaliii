@@ -13,6 +13,7 @@
   <a href="https://www.upwork.com/freelancers/~01f2c60a728bda5482"><img src="assets/ui/btn-upwork.svg" alt="Upwork, 5.0 rating" height="40"></a>
   <img src="assets/ui/btn-place.svg" alt="Based in Islamabad, Pakistan" height="40">
 </p>
+<p align="center"><a href="https://ehteshamaliii.github.io"><strong>Portfolio website: all 23 case studies with demo videos →</strong></a></p>
 
 <br>
 
